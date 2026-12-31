@@ -1,0 +1,24 @@
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using Task_Manager__dotnet_core.Entities;
+
+namespace Task_Manager__dotnet_core.Controller;
+
+[ApiController]
+[Route("task/")]
+public class TaskController(TaskServices _task): ControllerBase
+{
+    [HttpGet("list")]
+    public async Task<ActionResult<IEnumerable<TaskU>>> GetAll()
+    {
+        return Ok(_task._taskUs);
+    }
+
+    [HttpPost("create")]
+    public ActionResult CreateOne([FromBody] TaskDto dto)
+    {
+        var task = TaskU.Create(dto.Title, dto.Point);
+        _task._taskUs.Add(task);
+        return Ok(new {Status="Created", Task=task});
+    } 
+}
