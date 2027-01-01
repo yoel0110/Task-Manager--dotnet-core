@@ -8,6 +8,20 @@ namespace Task_Manager__dotnet_core.Controller;
 [Route("task/")]
 public class TaskController(TaskServices _task): ControllerBase
 {
+    [HttpGet("/properties")]
+    public async Task<IActionResult> GetProperties()
+    {
+        var variables = Environment.GetEnvironmentVariables();
+
+        var result = variables
+            .Cast<System.Collections.DictionaryEntry>()
+            .ToDictionary(
+                entry => entry.Key?.ToString() ?? "",
+                entry => entry.Value?.ToString() ?? ""
+            );
+        return Ok(result);
+    }
+    
     [HttpGet("list")]
     public async Task<ActionResult<IEnumerable<TaskU>>> GetAll()
     {
